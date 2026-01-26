@@ -1,4 +1,4 @@
-import 'package:custom_button/custom_button.dart';
+import 'package:custom_buttons/custom_buttons.dart';
 import 'package:flutter/material.dart';
 
 void main() {

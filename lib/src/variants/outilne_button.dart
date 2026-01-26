@@ -1,4 +1,4 @@
-import 'package:custom_button/custom_button.dart';
+import 'package:custom_buttons/custom_buttons.dart';
 import 'package:flutter/material.dart';
 
 /// An outlined button built on top of [CustomButton].
@@ -60,7 +60,7 @@ class OutlineIconButton extends CustomButton {
     super.isLoading,
     super.enabled,
     double size = 44,
-    double borderRadius = 10,
+    super.borderRadius = 10,
     Color borderColor = Colors.blue,
     Color? iconColor,
   }) : super(
@@ -71,7 +71,6 @@ class OutlineIconButton extends CustomButton {
          height: size,
          width: size,
          padding: EdgeInsets.zero,
-         borderRadius: borderRadius,
          color: Colors.transparent,
          side: BorderSide(color: borderColor),
          shadow: const [],

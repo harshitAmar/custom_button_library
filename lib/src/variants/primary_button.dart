@@ -1,6 +1,5 @@
-import 'package:custom_button/custom_button.dart';
+import 'package:custom_buttons/custom_buttons.dart';
 import 'package:flutter/material.dart';
-
 
 /// A filled primary action button built on top of [CustomButton].
 ///
@@ -10,11 +9,11 @@ import 'package:flutter/material.dart';
 /// - Supports loading and disabled states
 ///
 /// This should be used for the main call-to-action in a screen.
-  /// Creates a primary filled button.
-  ///
-  /// The [text] parameter is typically used as the button label.
+/// Creates a primary filled button.
+///
+/// The [text] parameter is typically used as the button label.
 class PrimaryButton extends CustomButton {
-  PrimaryButton({
+  const PrimaryButton({
     super.key,
     super.text,
     super.onTap,
@@ -34,6 +33,7 @@ class PrimaryButton extends CustomButton {
     Color? textColor,
   }) : super(color: color ?? Colors.blue, textColor: textColor ?? Colors.white);
 }
+
 /// A square/rounded icon-only button built on top of [CustomButton].
 ///
 /// This button:
@@ -56,20 +56,15 @@ class IconOnlyButton extends CustomButton {
     super.enabled,
     double size = 44,
     EdgeInsetsGeometry? padding,
-    double borderRadius = 10,
+    super.borderRadius = 10,
     Color? color,
     Color? iconColor,
-    List<BoxShadow>? shadow,
+    super.shadow,
   }) : super(
-         icon: IconTheme(
-           data: IconThemeData(color: iconColor),
-           child: icon,
-         ),
+         icon: IconTheme(data: IconThemeData(color: iconColor), child: icon),
          height: size,
          width: size,
          padding: padding ?? EdgeInsets.zero,
-         borderRadius: borderRadius,
          color: color ?? Colors.grey.shade200,
-         shadow: shadow,
        );
 }
