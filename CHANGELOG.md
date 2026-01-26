@@ -1,3 +1,26 @@
+# Changelog
+
+All notable changes to this package will be documented in this file.
+
 ## 0.0.1
 
-* TODO: Describe initial release.
+🎉 Initial release
+
+### Added
+
+- Core `CustomButton` engine
+- PrimaryButton
+- OutlineButton
+- GradientButton
+- DangerButton
+- IconOnlyButton
+- OutlineIconButton
+- GradientIconButton
+- Loading state support
+- Disabled state support
+- Left & right icon support
+- Full customization options (colors, radius, shadows, borders, decoration)
+- Assertions for safe API usage
+- Example app with component gallery
+- Widget tests
+
