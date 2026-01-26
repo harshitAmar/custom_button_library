@@ -1,7 +1,7 @@
 name: custom_button
-description: "A new Flutter package project."
+description: "A powerful, flexible and customizable Flutter button library with multiple variants like primary, outline, gradient, danger and icon buttons. Supports loading states, disabled states, icons, full decoration control and is designed to be used as a reusable design system component."
 version: 0.0.1
-homepage:
+homepage: https://github.com/harshitAmar/custom_button
 
 environment:
   sdk: ^3.7.0

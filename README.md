@@ -1,39 +1,119 @@
-<!--
-This README describes the package. If you publish this package to pub.dev,
-this README's contents appear on the landing page for your package.
+# Custom Button Kit 🚀
 
-For information about how to write a good package README, see the guide for
-[writing package pages](https://dart.dev/tools/pub/writing-package-pages).
+A powerful, flexible and production-ready Flutter button library that provides multiple
+button variants built on top of a single core engine.
 
-For general information about developing packages, see the Dart guide for
-[creating packages](https://dart.dev/guides/libraries/create-packages)
-and the Flutter guide for
-[developing packages and plugins](https://flutter.dev/to/develop-packages).
--->
+This package is designed to help you build a **consistent, scalable and reusable**
+button system for your Flutter apps.
 
-TODO: Put a short description of the package here that helps potential users
-know whether this package might be useful for them.
+---
 
-## Features
+## ✨ Features
 
-TODO: List what your package can do. Maybe include images, gifs, or videos.
+- ✅ Primary, Outline, Gradient, Danger buttons
+- ✅ Icon-only buttons (filled, outline, gradient)
+- ✅ Loading & disabled states
+- ✅ Left & right icons
+- ✅ Full customization (colors, radius, shadows, borders, decoration)
+- ✅ Safe API with assertions
+- ✅ Clean, extensible architecture
+- ✅ Well-documented & tested
 
-## Getting started
+---
 
-TODO: List prerequisites and provide or point to information on how to
-start using the package.
+## 📦 Installation
 
-## Usage
+```bash
+flutter pub add custom_button
 
-TODO: Include short and useful examples for package users. Add longer examples
-to `/example` folder.
+or
 
-```dart
-const like = 'sample';
-```
+dependencies:
+  your_package_name: ^1.0.0
 
-## Additional information
+🚀 Basic Usage
+import 'package:your_package_name/your_package_name.dart';
 
-TODO: Tell users more about the package: where to find more information, how to
-contribute to the package, how to file issues, what response they can expect
-from the package authors, and more.
+    PrimaryButton(
+     text: "Save",
+     onTap: () {},
+    );
+
+
+    
+🧩 Button Variants
+
+    Primary Button
+
+        PrimaryButton(
+          text: "Continue",
+          onTap: () {},
+         );
+
+    Outline Button
+
+        OutlineButton(
+         text: "Cancel",
+         onTap: () {},
+        );
+    Gradient Button
+        GradientButton(
+         text: "Upgrade",
+         gradient: LinearGradient(colors: [Colors.purple, Colors.blue]),
+         onTap: () {},
+        );
+
+    Danger Button
+        DangerButton(
+         text: "Delete",
+         onTap: () {},
+        );
+
+🧿 Icon Buttons
+        IconOnlyButton(
+         icon: Icon(Icons.edit),
+         onTap: () {},
+        );
+
+        OutlineIconButton(
+         icon: Icon(Icons.delete),
+         onTap: () {},
+        );
+
+        GradientIconButton(
+         icon: Icon(Icons.add),
+         gradient: LinearGradient(colors: [Colors.green, Colors.blue]),
+         onTap: () {},
+        );
+
+
+⏳ Loading & Disabled
+        PrimaryButton(
+         text: "Saving...",
+         isLoading: true,
+         onTap: () {},
+        );
+
+        PrimaryButton(
+         text: "Submit",
+         enabled: false,
+         onTap: () {},
+        );
+
+
+
+📱 Example App
+
+    A full component gallery is included inside the /example folder.
+
+    Run it using:
+
+    cd example
+    flutter run
+
+🧪 Testing
+    flutter test
+
+🤝 Contributing
+
+    Contributions, issues, and feature requests are welcome!
