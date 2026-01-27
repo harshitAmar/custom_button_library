@@ -132,7 +132,7 @@ class CustomButton extends StatelessWidget {
           height: height,
           width: width,
           margin: margin,
-          padding: padding ?? const EdgeInsets.symmetric(horizontal: 12),
+          padding: padding,
           alignment: alignment,
           decoration:
               decoration ??
@@ -156,10 +156,11 @@ class CustomButton extends StatelessWidget {
                       ),
                     )
                     : Row(
+                      spacing: 6,
                       mainAxisSize: MainAxisSize.min,
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        if (icon != null) ...[icon!, const SizedBox(width: 6)],
+                        if (icon != null) icon!,
                         if (text != null)
                           Flexible(
                             child: Text(
@@ -173,10 +174,7 @@ class CustomButton extends StatelessWidget {
                                   ),
                             ),
                           ),
-                        if (rightIcon != null) ...[
-                          const SizedBox(width: 6),
-                          rightIcon!,
-                        ],
+                        if (rightIcon != null) rightIcon!,
                       ],
                     ),
           ),

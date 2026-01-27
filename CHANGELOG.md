@@ -28,3 +28,7 @@ All notable changes to this package will be documented in this file.
 ## 0.0.2
 - Description changed
 - Repository Verified
+
+## 0.0.3
+- Padding fixed
+- Spacing fixed
