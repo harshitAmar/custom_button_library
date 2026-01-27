@@ -1,4 +1,4 @@
-import 'package:custom_buttons/custom_buttons.dart';
+import 'package:custom_button_library/custom_button_library.dart';
 import 'package:flutter/material.dart';
 
 /// A gradient-filled button built on top of [CustomButton].

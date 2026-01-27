@@ -38,7 +38,7 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  custom_buttons:
+  custom_button_library:
     path: ../
 
   # The "flutter_lints" package below contains a set of recommended lints to
