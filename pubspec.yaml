@@ -1,6 +1,7 @@
 name: custom_button_library
-description: "A powerful, flexible and customizable Flutter button library with multiple variants like primary, outline, gradient, danger and icon buttons. Supports loading states, disabled states, icons, full decoration control and is designed to be used as a reusable design system component."
-version: 0.0.1
+description: A flexible and customizable Flutter button library with multiple variants like primary, outline, gradient and icon buttons.
+
+version: 0.0.2
 homepage: https://github.com/harshitAmar/custom_button_library
 
 environment:

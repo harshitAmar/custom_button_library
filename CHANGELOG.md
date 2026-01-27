@@ -24,3 +24,7 @@ All notable changes to this package will be documented in this file.
 - Example app with component gallery
 - Widget tests
 
+
+## 0.0.2
+- Description changed
+- Repository Verified
