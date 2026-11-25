@@ -1,88 +1,46 @@
 import 'package:flutter/material.dart';
+import 'custom_button_theme.dart';
 
-/// A highly customizable button widget that supports:
-/// - Solid color or gradient background
-/// - Loading state
-/// - Optional left and right icons
-/// - Custom shadows, borders, radius, padding, margin
-/// - Disabled state handling
+enum CustomButtonVariant { standard, primary, danger, outline, gradient }
+
+/// A theme-aware button with loading, disabled, icon, and custom-content support.
 ///
-/// This widget is suitable for reuse across the app and for publishing
-/// in UI utility packages.
+/// Explicit constructor values take precedence over [CustomButtonTheme].
 class CustomButton extends StatelessWidget {
-  /// Solid background color of the button.
-  /// Ignored if [gradient] is provided.
   final Color? color;
-
-  /// Gradient background of the button.
-  /// If provided, [color] will be ignored.
   final Gradient? gradient;
-
-  /// Height of the button.
-  final double height;
-
-  /// Width of the button.
+  final double? height;
   final double? width;
-
-  /// Text style for the button label.
   final TextStyle? style;
-
-  /// Color of the text.
   final Color? textColor;
-
-  /// Whether the button is in loading state.
-  /// If true, tap is disabled and loader is shown.
   final bool isLoading;
-
-  /// Whether the button is enabled.
-  /// If false, tap is disabled and opacity is reduced.
   final bool enabled;
-
-  /// Margin outside the button.
   final EdgeInsetsGeometry? margin;
-
-  /// Padding inside the button.
   final EdgeInsetsGeometry? padding;
-
-  /// Border radius of the button.
-  final double borderRadius;
-
-  /// Optional border.
+  final double? borderRadius;
   final BorderSide? side;
-
-  /// Optional shadow list.
   final List<BoxShadow>? shadow;
-
-  /// Optional full decoration override.
-  /// If provided, all other decoration properties are ignored.
   final Decoration? decoration;
-
-  /// Button text.
   final String? text;
-
-  /// Widget displayed before the text.
+  final Widget? child;
   final Widget? icon;
-
-  /// Widget displayed after the text.
   final Widget? rightIcon;
-
-  /// Called when the button is tapped.
   final VoidCallback? onTap;
-
-  /// Color of the loading indicator.
   final Color? loaderColor;
-
-  /// Size of the loading indicator.
-  final double loaderSize;
-
-  /// Alignment of content inside the button.
+  final double? loaderSize;
   final AlignmentGeometry alignment;
+  final double? iconSpacing;
+  final CustomButtonVariant variant;
+  final String? semanticLabel;
+  final String? tooltip;
+  final bool expand;
+  final Clip clipBehavior;
 
   const CustomButton({
     super.key,
     this.color,
     this.gradient,
-    this.height = 48,
+    this.height,
     this.width,
     this.style,
     this.textColor,
@@ -90,96 +48,159 @@ class CustomButton extends StatelessWidget {
     this.enabled = true,
     this.margin,
     this.padding,
-    this.borderRadius = 8,
+    this.borderRadius,
     this.side,
     this.shadow,
     this.decoration,
     this.text,
+    this.child,
     this.icon,
     this.rightIcon,
     this.onTap,
     this.loaderColor,
-    this.loaderSize = 22,
+    this.loaderSize,
     this.alignment = Alignment.center,
-  }) : assert(
-         gradient == null || color == null,
-         'You cannot provide both color and gradient at the same time.',
-       ),
-       assert(height > 0, 'Button height must be greater than 0.'),
-       assert(loaderSize > 0, 'Loader size must be greater than 0.'),
-       assert(
-         decoration == null ||
-             (color == null &&
-                 gradient == null &&
-                 shadow == null &&
-                 side == null &&
-                 borderRadius == 8),
-         'If decoration is provided, do not provide color, gradient, shadow, side or borderRadius.',
-       );
-
-  bool get _isClickable => enabled && !isLoading && onTap != null;
+    this.iconSpacing,
+    this.variant = CustomButtonVariant.standard,
+    this.semanticLabel,
+    this.tooltip,
+    this.expand = false,
+    this.clipBehavior = Clip.antiAlias,
+  }) : assert(gradient == null || color == null,
+            'Provide either color or gradient, not both.'),
+       assert(height == null || height > 0, 'Height must be greater than 0.'),
+       assert(loaderSize == null || loaderSize > 0, 'Loader size must be greater than 0.'),
+       assert(child == null || (text == null && icon == null && rightIcon == null),
+            'Use child alone; do not combine it with text or icons.');
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final custom = theme.extension<CustomButtonTheme>();
+    final scheme = theme.colorScheme;
+    final variantColor = switch (variant) {
+      CustomButtonVariant.primary => custom?.primaryColor ?? scheme.primary,
+      CustomButtonVariant.danger => custom?.dangerColor ?? Colors.red,
+      CustomButtonVariant.outline => custom?.outlineColor ?? scheme.primary,
+      CustomButtonVariant.gradient => null,
+      CustomButtonVariant.standard => null,
+    };
+    final variantText = switch (variant) {
+      CustomButtonVariant.primary => custom?.primaryForegroundColor ?? scheme.onPrimary,
+      CustomButtonVariant.danger => custom?.dangerForegroundColor ?? Colors.white,
+      CustomButtonVariant.outline => custom?.outlineForegroundColor ?? scheme.primary,
+      CustomButtonVariant.gradient => custom?.gradientForegroundColor ?? Colors.white,
+      CustomButtonVariant.standard => null,
+    };
+    final effectiveColor = color ?? variantColor ?? Colors.transparent;
+    final effectiveTextColor = textColor ?? variantText ?? scheme.onSurface;
+    final radius = borderRadius ?? custom?.borderRadius ?? 8;
+    final effectiveHeight = height ?? custom?.height ?? 48;
+    final effectivePadding = padding ?? custom?.padding ??
+        const EdgeInsets.symmetric(horizontal: 16, vertical: 10);
+    final effectiveLoaderSize = loaderSize ?? custom?.loaderSize ?? 22;
+    final effectiveLoaderColor = loaderColor ?? custom?.loaderColor ?? effectiveTextColor;
+    final effectiveStyle = (style ?? custom?.textStyle ?? theme.textTheme.labelLarge)
+        ?.copyWith(color: effectiveTextColor);
+    final isEnabled = enabled && !isLoading && onTap != null;
 
-    return Opacity(
-      opacity: enabled ? 1.0 : 0.6,
-      child: GestureDetector(
-        onTap: _isClickable ? onTap : null,
-        behavior: HitTestBehavior.opaque,
-        child: Container(
-          height: height,
-          width: width,
-          margin: margin,
-          padding: padding,
-          alignment: alignment,
-          decoration:
-              decoration ??
-              BoxDecoration(
-                gradient: gradient,
-                color: gradient == null ? color ?? Colors.transparent : null,
-                borderRadius: BorderRadius.circular(borderRadius),
-                border: side != null ? Border.fromBorderSide(side!) : null,
-                boxShadow: shadow,
+    final content = isLoading
+        ? SizedBox(
+            key: const ValueKey('custom-button-loader'),
+            width: effectiveLoaderSize,
+            height: effectiveLoaderSize,
+            child: CircularProgressIndicator(
+              strokeWidth: 2,
+              valueColor: AlwaysStoppedAnimation(effectiveLoaderColor),
+            ),
+          )
+        : child ?? Row(
+            key: const ValueKey('custom-button-content'),
+            mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              if (icon != null) icon!,
+              if (text != null && (icon != null || rightIcon != null))
+                SizedBox(width: iconSpacing ?? custom?.iconSpacing ?? 8),
+              if (text != null)
+                Flexible(
+                  child: Text(text!, maxLines: 1, overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.center, style: effectiveStyle),
+                ),
+              if (rightIcon != null) ...[
+                if (text != null) SizedBox(width: iconSpacing ?? custom?.iconSpacing ?? 8),
+                rightIcon!,
+              ],
+            ],
+          );
+
+    final effectiveSide = side ?? (variant == CustomButtonVariant.outline
+        ? BorderSide(color: variantColor ?? scheme.primary)
+        : BorderSide.none);
+    final shape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(radius),
+      side: effectiveSide,
+    );
+    final effectiveDecoration = decoration ?? BoxDecoration(
+      color: isEnabled ? effectiveColor : (custom?.disabledBackgroundColor ?? scheme.onSurface.withOpacity(.12)),
+      gradient: isEnabled ? gradient : null,
+      borderRadius: BorderRadius.circular(radius),
+      border: effectiveSide.style == BorderStyle.none ? null : Border.fromBorderSide(effectiveSide),
+      boxShadow: shadow ?? custom?.shadow,
+    );
+
+    Widget button = Material(
+      color: Colors.transparent,
+      child: Ink(
+        decoration: effectiveDecoration,
+        child: InkWell(
+          onTap: isEnabled ? onTap : null,
+          borderRadius: BorderRadius.circular(radius),
+          customBorder: shape,
+          overlayColor: custom?.overlayColor == null
+              ? null
+              : WidgetStatePropertyAll(custom!.overlayColor),
+          child: Container(
+            height: effectiveHeight,
+            width: width ?? (expand ? double.infinity : null),
+            padding: effectivePadding,
+            alignment: alignment,
+            child: DefaultTextStyle(
+              style: effectiveStyle ?? const TextStyle(),
+              child: IconTheme(
+                data: IconThemeData(color: effectiveTextColor),
+                child: AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 180),
+                  child: content,
+                ),
               ),
-          child: AnimatedSwitcher(
-            duration: const Duration(milliseconds: 200),
-            child:
-                isLoading
-                    ? SizedBox(
-                      height: loaderSize,
-                      width: loaderSize,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        color: loaderColor ?? Colors.white,
-                      ),
-                    )
-                    : Row(
-                      spacing: 6,
-                      mainAxisSize: MainAxisSize.min,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        if (icon != null) icon!,
-                        if (text != null)
-                          Flexible(
-                            child: Text(
-                              text!,
-                              overflow: TextOverflow.ellipsis,
-                              style:
-                                  style ??
-                                  theme.textTheme.bodyMedium?.copyWith(
-                                    color: textColor ?? Colors.white,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                            ),
-                          ),
-                        if (rightIcon != null) rightIcon!,
-                      ],
-                    ),
+            ),
           ),
         ),
       ),
+    );
+
+    if (decoration != null) {
+      button = Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: isEnabled ? onTap : null,
+          borderRadius: BorderRadius.circular(radius),
+          child: Container(
+            height: effectiveHeight, width: width, margin: margin,
+            padding: effectivePadding, alignment: alignment,
+            decoration: decoration, child: content,
+          ),
+        ),
+      );
+    }
+    if (margin != null) button = Padding(padding: margin!, child: button);
+    if (tooltip != null) button = Tooltip(message: tooltip!, child: button);
+    return Semantics(
+      button: true,
+      enabled: isEnabled,
+      label: semanticLabel ?? text,
+      child: button,
     );
   }
 }

@@ -13,8 +13,43 @@ class ButtonShowcaseApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Button UI Kit',
-      theme: ThemeData(useMaterial3: true, colorSchemeSeed: Colors.blue),
+      theme: _buildTheme(Brightness.light),
+      darkTheme: _buildTheme(Brightness.dark),
+      themeMode: ThemeMode.system,
       home: const ButtonGalleryPage(),
+    );
+  }
+
+  ThemeData _buildTheme(Brightness brightness) {
+    final colorScheme = ColorScheme.fromSeed(
+      seedColor: Colors.blue,
+      brightness: brightness,
+    );
+
+    return ThemeData(
+      useMaterial3: true,
+      colorScheme: colorScheme,
+      extensions: [
+        CustomButtonTheme(
+          primaryColor: colorScheme.primary,
+          primaryForegroundColor: colorScheme.onPrimary,
+          dangerColor: colorScheme.error,
+          dangerForegroundColor: colorScheme.onError,
+          outlineColor: colorScheme.primary,
+          outlineForegroundColor: colorScheme.primary,
+          gradientForegroundColor: Colors.white,
+          disabledBackgroundColor: colorScheme.onSurface.withOpacity(0.12),
+          disabledForegroundColor: colorScheme.onSurface.withOpacity(0.38),
+          loaderColor: colorScheme.onPrimary,
+          overlayColor: colorScheme.onPrimary.withOpacity(0.12),
+          textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+          height: 48,
+          borderRadius: 12,
+          loaderSize: 20,
+          iconSpacing: 8,
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        ),
+      ],
     );
   }
 }
@@ -24,8 +59,10 @@ class ButtonGalleryPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
     return Scaffold(
-      backgroundColor: const Color(0xFFF4F6F8),
+      backgroundColor: colorScheme.surface,
       appBar: AppBar(
         title: const Text('Custom Button UI Kit'),
         centerTitle: false,
@@ -34,49 +71,60 @@ class ButtonGalleryPage extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         children: [
           _SectionCard(
-            title: "Primary Buttons",
+            title: 'Primary Buttons',
             children: [
-              PrimaryButton(text: "Primary", onTap: () {}),
+              PrimaryButton(text: 'Primary', onTap: () {}),
               PrimaryButton(
-                text: "With Icon",
+                text: 'With Icon',
                 icon: const Icon(Icons.upload),
                 onTap: () {},
               ),
-              PrimaryButton(text: "Rounded", borderRadius: 100, onTap: () {}),
-              PrimaryButton(text: "Loading", isLoading: true, onTap: () {}),
-              PrimaryButton(text: "Disabled", enabled: false, onTap: () {}),
+              PrimaryButton(text: 'Rounded', borderRadius: 100, onTap: () {}),
+              PrimaryButton(text: 'Loading', isLoading: true, onTap: () {}),
+              PrimaryButton(text: 'Disabled', enabled: false, onTap: () {}),
+              PrimaryButton(
+                text: 'Custom child',
+                child: const Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(Icons.check_circle_outline),
+                    SizedBox(width: 8),
+                    Text('Custom content'),
+                  ],
+                ),
+                onTap: () {},
+              ),
+              PrimaryButton(text: 'Full width', expand: true, onTap: () {}),
             ],
           ),
-
           _SectionCard(
-            title: "Outline Buttons",
+            title: 'Outline Buttons',
             children: [
-              OutlineButton(text: "Outline", onTap: () {}),
+              OutlineButton(text: 'Outline', onTap: () {}),
               OutlineButton(
-                text: "Custom Color",
+                text: 'Custom Color',
                 borderColor: Colors.orange,
                 onTap: () {},
               ),
               OutlineButton(
-                text: "With Icon",
+                text: 'With Icon',
                 icon: const Icon(Icons.edit),
                 onTap: () {},
               ),
             ],
           ),
-
           _SectionCard(
-            title: "Gradient Buttons",
+            title: 'Gradient Buttons',
             children: [
               GradientButton(
-                text: "Purple",
+                text: 'Purple',
                 gradient: const LinearGradient(
                   colors: [Colors.purple, Colors.blue],
                 ),
                 onTap: () {},
               ),
               GradientButton(
-                text: "Sunset",
+                text: 'Sunset',
                 gradient: const LinearGradient(
                   colors: [Colors.pink, Colors.orange],
                 ),
@@ -84,20 +132,18 @@ class ButtonGalleryPage extends StatelessWidget {
               ),
             ],
           ),
-
           _SectionCard(
-            title: "Danger Buttons",
+            title: 'Danger Buttons',
             children: [
               DangerButton(
-                text: "Delete",
+                text: 'Delete',
                 icon: const Icon(Icons.delete),
                 onTap: () {},
               ),
             ],
           ),
-
           _SectionCard(
-            title: "Icon Buttons",
+            title: 'Icon Buttons',
             children: [
               IconOnlyButton(icon: const Icon(Icons.edit), onTap: () {}),
               OutlineIconButton(
